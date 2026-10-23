@@ -32,6 +32,17 @@ export class LoginPage extends LitElement {
       gap: 1.5rem;
     }
 
+    .brand {
+      display: flex;
+      justify-content: center;
+    }
+
+    .brand img {
+      width: 120px;
+      height: 120px;
+      object-fit: contain;
+    }
+
     h1 {
       margin: 0;
       font-size: 2rem;
@@ -80,6 +91,9 @@ export class LoginPage extends LitElement {
   render() {
     return html`
       <div class="panel">
+        <div class="brand">
+          <img src="assets/bank-of-dad.webp" alt="Bank of Dad logo" />
+        </div>
         <h1>Bank of Dad 🏦</h1>
         ${this.error
           ? html`<div class="error" role="alert">${this.error}</div>`
