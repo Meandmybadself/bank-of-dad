@@ -1,4 +1,4 @@
-// Bank of Dad API: a tiny shared data store backed by Cloudflare D1.
+// Bank of Benwald API: a tiny shared data store backed by Cloudflare D1.
 // Static assets are served by the Workers assets binding; only /api/* reaches this code.
 
 const DEFAULT_USERNAME = 'dad';

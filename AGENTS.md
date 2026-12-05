@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-Bank of Dad is still being scaffolded, so treat this layout as the baseline. Place domain code in `src/` with folders such as `src/accounts/`, `src/ledger/`, and `src/ui/`. Shared helpers live in `src/lib/`, and API contract types in `src/contracts/`. Keep fixtures in `tests/fixtures/`, while static assets go in `public/` and configuration notes in `docs/`.
+Bank of Benwald is still being scaffolded, so treat this layout as the baseline. Place domain code in `src/` with folders such as `src/accounts/`, `src/ledger/`, and `src/ui/`. Shared helpers live in `src/lib/`, and API contract types in `src/contracts/`. Keep fixtures in `tests/fixtures/`, while static assets go in `public/` and configuration notes in `docs/`.
 
 ## Build, Test, and Development Commands
 Run `npm install` after cloning (swap in `pnpm` or `yarn` if you standardize on those). Use `npm run dev` for the local server; it should watch `src/` and reload. `npm run build` generates the production bundle and surfaces type errors. Lint with `npm run lint`, and execute unit tests with `npm run test`. Add a `npm run check` meta-script that chains lint, type-check, and test before every PR.

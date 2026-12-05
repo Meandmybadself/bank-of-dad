@@ -92,9 +92,9 @@ export class LoginPage extends LitElement {
     return html`
       <div class="panel">
         <div class="brand">
-          <img src="assets/bank-of-dad.webp" alt="Bank of Dad logo" />
+          <img src="assets/bank-of-dad.webp" alt="Bank of Benwald logo" />
         </div>
-        <h1>Bank of Dad 🏦</h1>
+        <h1>Bank of Benwald 🏦</h1>
         ${this.error
           ? html`<div class="error" role="alert">${this.error}</div>`
           : null}

@@ -1,6 +1,6 @@
-# Bank of Dad
+# Bank of Benwald
 
-Bank of Dad is a browser-based allowance tracker built with [Lit](https://lit.dev/) that helps parents model savings, interest, and spending habits for their kids. The project is currently a small static prototype and will grow into a full TypeScript application as the scaffolding lands.
+Bank of Benwald is a browser-based allowance tracker built with [Lit](https://lit.dev/) that helps parents model savings, interest, and spending habits for their kids. The project is currently a small static prototype and will grow into a full TypeScript application as the scaffolding lands.
 
 ## Features
 - Authenticate as the household admin and persist simple sessions in local storage.
