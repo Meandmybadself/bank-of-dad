@@ -41,6 +41,8 @@ export class LoginPage extends LitElement {
       width: 120px;
       height: 120px;
       object-fit: contain;
+      border-radius: 27px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
     }
 
     h1 {
@@ -92,7 +94,7 @@ export class LoginPage extends LitElement {
     return html`
       <div class="panel">
         <div class="brand">
-          <img src="assets/bank-of-dad.webp" alt="Bank of Benwald logo" />
+          <img src="assets/logo.png" alt="Bank of Benwald logo" />
         </div>
         <h1>Bank of Benwald 🏦</h1>
         ${this.error
