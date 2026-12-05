@@ -1,1 +1,1 @@
-python3 -m http.server 3000
+npx wrangler dev --port 3000

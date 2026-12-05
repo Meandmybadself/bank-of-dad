@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bank-of-dad",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // D1 is auto-provisioned on first deploy (wrangler >= 4.45); no database_id needed.
+  "d1_databases": [{"binding": "DB", "database_name": "bank-of-dad"}]
+}

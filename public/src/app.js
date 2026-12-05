@@ -5,15 +5,14 @@ import './components/child-account.js';
 import './components/interest-dialog.js';
 import './components/profile-panel.js';
 import {
-  initializeAuth,
-  verifyCredentials,
-  openSession,
-  isSessionActive,
+  login,
+  resumeSession,
   closeSession,
   getSessionDetails,
   updateCredentials,
   getCredentials
 } from './services/auth-service.js';
+import {storageEvents, refresh} from './services/storage-service.js';
 import {
   initializeAccounts,
   listAccounts,
@@ -71,22 +70,68 @@ class BankOfDadApp extends LitElement {
 
   connectedCallback() {
     super.connectedCallback();
-    initializeAuth();
+    this.#onConflict = () => {
+      this.#refreshAccounts();
+      this.childError = 'Someone else just updated the accounts. Your last change was not saved; please try again.';
+    };
+    this.#onSaveError = () => {
+      this.childError = 'Could not save to the server. Check your connection and try again.';
+    };
+    storageEvents.addEventListener('storage-conflict', this.#onConflict);
+    storageEvents.addEventListener('storage-error', this.#onSaveError);
+    document.addEventListener('visibilitychange', this.#onVisible);
+    this.#pollTimer = setInterval(() => this.#poll(), 20000);
+    this.#restoreSession();
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+    storageEvents.removeEventListener('storage-conflict', this.#onConflict);
+    storageEvents.removeEventListener('storage-error', this.#onSaveError);
+    document.removeEventListener('visibilitychange', this.#onVisible);
+    clearInterval(this.#pollTimer);
+  }
+
+  #onConflict;
+  #onSaveError;
+  #pollTimer;
+  #onVisible = () => {
+    if (document.visibilityState === 'visible') this.#poll();
+  };
+
+  async #poll() {
+    if (!this.loggedIn) return;
+    try {
+      if (await refresh()) this.#refreshAccounts();
+    } catch (error) {
+      console.warn('Refresh failed', error);
+    }
+  }
+
+  async #restoreSession() {
+    try {
+      if (await resumeSession()) {
+        this.#startSession();
+      }
+    } catch (error) {
+      console.warn('Could not restore session', error);
+    }
+  }
+
+  #startSession() {
     initializeAccounts();
     const credentials = getCredentials();
     if (credentials?.username) {
       this.authUsername = credentials.username;
     }
     this.accounts = this.#loadAccounts();
-
-    const active = isSessionActive();
-    if (active) {
-      this.loggedIn = true;
-      const session = getSessionDetails();
-      this.sessionStartedAt = session?.startedAt
-        ? new Date(session.startedAt).toLocaleString()
-        : new Date().toLocaleString();
-    }
+    const session = getSessionDetails();
+    this.sessionStartedAt = session?.startedAt
+      ? new Date(session.startedAt).toLocaleString()
+      : new Date().toLocaleString();
+    this.loggedIn = true;
+    this.loginError = '';
+    this.view = 'dashboard';
   }
 
   #loadAccounts() {
@@ -98,22 +143,19 @@ class BankOfDadApp extends LitElement {
     this.accounts = this.#loadAccounts();
   }
 
-  #handleLoginAttempt(event) {
+  async #handleLoginAttempt(event) {
     const {username, password} = event.detail;
-    const valid = verifyCredentials(username, password);
-    if (!valid) {
-      this.loginError = 'Invalid credentials. Try again.';
+    try {
+      if (!(await login(username, password))) {
+        this.loginError = 'Invalid credentials. Try again.';
+        return;
+      }
+    } catch (error) {
+      this.loginError = error.message;
       return;
     }
-    openSession(username);
-    const session = getSessionDetails();
-    this.sessionStartedAt = session?.startedAt
-      ? new Date(session.startedAt).toLocaleString()
-      : new Date().toLocaleString();
-    this.loggedIn = true;
-    this.loginError = '';
     this.authUsername = username;
-    this.view = 'dashboard';
+    this.#startSession();
   }
 
   #handleLogout() {
@@ -206,10 +248,10 @@ class BankOfDadApp extends LitElement {
     this.profileError = '';
   }
 
-  #handleCredentialUpdate(event) {
+  async #handleCredentialUpdate(event) {
     try {
       const {username, password} = event.detail;
-      updateCredentials({username, password});
+      await updateCredentials({username, password});
       this.profileMessage = 'Credentials updated.';
       this.profileError = '';
       this.authUsername = username;

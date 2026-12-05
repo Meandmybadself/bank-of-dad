@@ -12,31 +12,32 @@ Bank of Dad is a browser-based allowance tracker built with [Lit](https://lit.de
 ## Tech Stack
 - [Lit](https://lit.dev/) custom elements rendered as a single-page experience.
 - Vanilla Web Components served from a static `index.html` entry point.
-- Local storage services for auth and account state while the real API is designed.
+- A Cloudflare Worker (`worker/index.js`) serves the static site from `public/` and a small `/api` backed by D1, so accounts and login are shared between devices.
 
 ## Project Structure
 ```
 .
-├── index.html          # Static entry file wiring up the Lit application
-├── src/
-│   ├── app.js          # Root <bank-of-dad-app> component and orchestration logic
-│   ├── components/     # Presentation components (dashboard, login, dialogs, etc.)
-│   ├── services/       # Local storage backed auth and account helpers
-│   └── styles/         # Global and component-specific CSS
+├── public/             # Static site (index.html, src/, assets/) served by the Worker
+├── worker/index.js     # Worker: /api + D1 persistence
+├── wrangler.jsonc
 ├── AGENTS.md           # Notes for collaborators experimenting with the codebase
 └── README.md
 ```
 As the domain model expands, prefer placing feature-specific logic under `src/accounts`, `src/ledger`, and `src/ui`, with shared utilities in `src/lib/` and contract types in `src/contracts/`.
 
 ## Local Development
-The current prototype ships as static assets, so any local HTTP server will work. For example:
-
 ```bash
-# from the repository root
-npx serve@latest .
+npm install
+npm run dev   # wrangler dev, with a local D1 database, on http://localhost:8787
 ```
+Default login is `dad` / `bank-of-dad`; change it from the profile panel after the first login (it is stored, hashed, in D1).
 
-Then open the printed URL (default `http://localhost:3000`) to interact with the app.
+## Deployment
+Pushing to `main` runs `.github/workflows/deploy.yml`, which runs `wrangler deploy`. The D1 database is created automatically on the first deploy. Add these repository secrets first:
+- `CLOUDFLARE_API_TOKEN` — token with *Workers Scripts: Edit* and *D1: Edit* (the "Edit Cloudflare Workers" template plus D1).
+- `CLOUDFLARE_ACCOUNT_ID`
+
+Data is one shared store with optimistic revisions: if two people save at the same moment, the later save is rejected and the app reloads the latest data. The app also refreshes every 20 seconds and when the tab regains focus.
 
 We plan to add a `package.json` that wires up the following scripts once the TypeScript toolchain lands:
 - `npm run dev` — Start the watched development server
