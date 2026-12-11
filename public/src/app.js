@@ -169,6 +169,7 @@ class BankOfDadApp extends LitElement {
     this.selectedChildId = event.detail.childId;
     this.childError = '';
     this.view = 'account';
+    window.scrollTo({top: 0, behavior: 'smooth'});
   }
 
   #handleBackHome() {
