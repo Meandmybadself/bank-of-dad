@@ -18,7 +18,7 @@ export class ChildAccount extends LitElement {
   static styles = [buttonStyles, formStyles, css`
     :host {
       display: block;
-      padding: 2rem clamp(1rem, 4vw, 4rem);
+      padding: 1rem clamp(1rem, 4vw, 4rem);
       max-width: 960px;
       margin: 0 auto;
     }
@@ -28,53 +28,87 @@ export class ChildAccount extends LitElement {
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
-      margin-bottom: 2rem;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
     }
 
     .balance-card {
       background: var(--color-surface, #fff);
-      border-radius: 24px;
-      padding: 2rem;
+      border-radius: 16px;
+      padding: 0.75rem 1.25rem;
       box-shadow: var(--shadow-sm, 0 12px 28px rgba(15, 23, 42, 0.1));
       display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      margin-bottom: 1rem;
     }
 
     .balance {
-      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-size: clamp(1.5rem, 3vw, 2rem);
       font-weight: 600;
     }
 
     .forms {
       display: grid;
-      gap: 1.5rem;
+      gap: 1rem;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
     }
 
     .panel {
       background: var(--color-surface, #fff);
-      border-radius: 20px;
-      padding: 1.5rem;
+      border-radius: 16px;
+      padding: 1rem;
       box-shadow: var(--shadow-sm, 0 8px 22px rgba(15, 23, 42, 0.08));
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.5rem;
     }
 
     .panel h3 {
       margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .panel form {
+      gap: 0.5rem;
+    }
+
+    .panel label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.9rem;
+    }
+
+    .panel input {
+      padding: 0.45rem 0.7rem;
+    }
+
+    .panel button {
+      padding: 0.5rem 1rem;
+      min-height: 0;
+      font-size: 1rem;
+    }
+
+    h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.2rem;
     }
 
     .error {
       border-radius: var(--radius-md);
       background: rgba(220, 38, 38, 0.12);
       color: var(--color-danger, #dc2626);
-      padding: 0.9rem 1rem;
-      margin-bottom: 1.5rem;
+      padding: 0.6rem 1rem;
+      margin-bottom: 1rem;
     }
   `];
 

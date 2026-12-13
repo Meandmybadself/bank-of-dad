@@ -28,7 +28,7 @@ export class TransactionHistory extends LitElement {
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.5rem;
       max-height: 420px;
       overflow-y: auto;
       padding-right: 0.25rem;
@@ -36,11 +36,11 @@ export class TransactionHistory extends LitElement {
 
     li {
       background: var(--color-surface, #fff);
-      border-radius: 16px;
-      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      padding: 0.5rem 1rem;
       box-shadow: var(--shadow-sm, 0 6px 18px rgba(15, 23, 42, 0.08));
       display: grid;
-      gap: 0.25rem;
+      gap: 0.1rem;
     }
 
     .heading {
@@ -52,17 +52,17 @@ export class TransactionHistory extends LitElement {
     }
 
     .timestamp {
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       color: rgba(30, 41, 59, 0.65);
     }
 
     .memo {
-      font-size: 0.9rem;
+      font-size: 0.8rem;
       color: rgba(30, 41, 59, 0.75);
     }
 
     .empty {
-      padding: 2rem;
+      padding: 1rem;
       text-align: center;
       color: rgba(30, 41, 59, 0.65);
       background: rgba(37, 99, 235, 0.08);
